@@ -1,13 +1,13 @@
 :root {
-    --primary-color: #4d3b64;
-    --secondary-color: #27505e;   
+    --bg-color: #070709; 
+    --primary-color: #28282a;   
+    --secondary-color: #2af16b;   
+    --border-color: #085c24;
     --text-color: #ffffff;
     --background-color: #f4f4f4;
     --card-bg: #ffffff;
     --border-radius: 10px;
-    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --bg-gradient: linear-gradient(135deg, #0f2027, #322043, #442c64);
-    --bg-color-header-footer: #ffffff
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  
 }
 
 * {
@@ -17,11 +17,15 @@
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto Mono',Arial,sans-serif;
     color: var(--text-color);            
     line-height: 1.6;
-    background: var(--bg-gradient);
-}           
+    background: var(--bg-color);
+    isolation: isolate; 
+    background-image: url('../img/bg.png') ;  
+    background-position: center center;
+    background-attachment: fixed;   
+}
 
 a {
     text-decoration: none;
@@ -46,8 +50,9 @@ section {
 }
 
 h1, h2, h3 {
-    font-weight: 700;
+    font-weight: 500;
     margin-bottom: 15px;
+    font-size: 1.2em;
 }
 
 p {
@@ -55,7 +60,7 @@ p {
 }
         
 header {
-    background-color: var(--bg-color-header-footer);
+    background-color: var(--primary-color);
     box-shadow: var(--box-shadow);
     position: fixed;
     width: 100%;
@@ -73,19 +78,19 @@ nav {
 }
 
 .nav-logo {
-    font-size: 1.5em;
-    font-weight: bold;
+    font-size: 1em;   
     color: var(--secondary-color);
 }      
 
 .nav-links {
     display: flex;
-    gap: 25px;            
+    gap: 30px;   
 }
 
-.nav-links a {           
+.nav-links a {     
+    font-size: 0.9em;             
     transition: color 0.3s ease;
-    color: var(--secondary-color);
+    color: var(--text-color);
     text-decoration: none; 
 }
 
@@ -124,17 +129,16 @@ nav {
 .btn {
     display: inline-block;
     padding: 12px 28px;
-    background-color: var(--primary-color);
-    color: white;
-    border-radius: var(--border-radius);
+    background-color: var(--bg-color);
+    color: var(--secondary-color);
+   
     transition: background-color 0.3s ease, transform 0.2s ease;
-    border: none;
+    border: 1px solid var(--secondary-color);
     cursor: pointer;
     font-size: 1em;    
 }
 
-.btn:hover {            
-    background-color:  #452266;
+.btn:hover {           
     transform: scale(1.05);            
 } 
 
@@ -145,7 +149,7 @@ nav {
 
 .project-info a:hover {
     text-decoration: none;
-    color: #489bbe;
+    color: #489bbe;       
 }     
 
 .container {
@@ -166,7 +170,7 @@ nav {
 .about-image {
     flex: 0 0 auto; 
     width: 350px;           
-    border-radius: var(--border-radius);
+    
     overflow: hidden;
     box-shadow: var(--box-shadow);  
     display: flex;
@@ -188,13 +192,14 @@ nav {
 }
 
 .skill-card {          
-    padding: 10px;
-    border-radius: var(--border-radius);
+    padding: 10px;   
     text-align: center;
     box-shadow: var(--box-shadow);
     transition: transform 0.3s ease;
-    background: var(--primary-color);  
-    margin-bottom: 10px;      
+    /*background: var(--primary-color);*/
+    border: 1px solid var(--border-color);  
+    margin-bottom: 10px;     
+    font-size: 0.9em; 
 }
 
 .skill-card:hover {
@@ -216,15 +221,16 @@ nav {
 }
 
 .project-card {
-    background: var(--primary-color);
-    border-radius: var(--border-radius);
+    /*background: var(--primary-color); */   
     overflow: hidden;
     box-shadow: var(--box-shadow);
     transition: transform 0.3s ease;
+    font-size: 0.9em;   
+    border: 1px solid var(--border-color) 
 }
 
 .project-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-10px);       
 }
 
 .project-img {
@@ -254,7 +260,7 @@ nav {
 }
 
 .tech-tag {
-    background-color: #322043;
+    background-color: #464647;
     color: var(--text-color);
     padding: 4px 8px;
     border-radius: 20px;
@@ -269,8 +275,7 @@ nav {
 }       
         
 footer {
-    background-color: var(--text-color);
-    color: var(--secondary-color);
+    background-color: var(--primary-color);    
     text-align: center;
     padding: 20px;
 }
@@ -319,7 +324,7 @@ footer {
         top: 100%; 
         left: 0;
         right: 0;
-        background-color: white;
+        background-color: var(--primary-color);
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
         padding: 0 20px 15px; 
         clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); 
